@@ -177,6 +177,8 @@
   `case x,:` (#5673)
 - Keep parentheses around a walrus in a subscript (for example `x[(y := f())]`) when
   targeting Python 3.9 or older (#5619)
+- Fix crash when a dict value is a walrus wrapped in redundant parentheses, such as
+  `{1: ((a := 1))}` (#5727)
 
 ### Configuration
 
@@ -242,8 +244,10 @@
   the requested charset, instead of HTTP 500 (#5519)
 - Keep the first line skipped with `X-Skip-Source-First-Line` inside the patch returned
   for a `X-Diff` request, instead of prepending it as raw text in front of the diff
-  (#5573)
+  (#5573, #5732)
 - Fix blackd startup on Windows with more than 61 logical CPUs (#5667)
+- Return an empty diff from `BlackDClient.format_code` with `diff=True` when the code is
+  already formatted, instead of the unchanged source code (#5730)
 
 ### Integrations
 
