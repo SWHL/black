@@ -44,6 +44,8 @@
   one line (#5686)
 - Fix crash on a walrus wrapped in redundant parentheses as a `with` item, such as
   `with ((a := 1)):` (#5725)
+- Fix crash when a tuple used as a `with` item is wrapped in another pair of
+  parentheses, such as `with ((a, b)):` or `with (c, (a, b)):` (#5788)
 - Fix crash when `# fmt: skip` follows the closing bracket of a multi-line call or
   subscript that isn't the last element of a collection or argument list (#5522)
 - Normalize hex codes in unicode escape sequences in f-strings (#5526)
@@ -219,6 +221,8 @@
   auto-discovering a malformed `pyproject.toml` (#5785)
 - Reject the `code` key in `pyproject.toml` with a clear error instead of letting it
   hijack the run, and drop it from the JSON schema (#5748)
+- Report invalid non-table `tool` values in a selected `pyproject.toml`, and skip them
+  when searching for a `[tool.black]` configuration (#5757)
 - Stop disregarding leading blank lines, which shifted the lines selected by
   `--line-ranges`, reported the wrong line number in parse errors, and removed form
   feeds on the first line (#5650)
