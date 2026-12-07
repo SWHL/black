@@ -17,9 +17,15 @@
 
 <!-- Changes that affect Black's preview style -->
 
+- Don't wrap long dictionary values in parentheses if it introduces another level of
+  splitting (#5817)
+
 ### Configuration
 
 <!-- Changes to how Black can be configured -->
+
+- Remove preview features from the `--enable-unstable-feature` help text and JSON
+  schema, while still silently allowing them as no-ops on the CLI (#5818)
 
 ### Packaging
 
@@ -37,9 +43,14 @@
 
 <!-- Changes to Black's terminal output and error messages -->
 
+- Report a configuration error if `project` is not a table when inferring the target
+  version from `pyproject.toml` (#5812)
+
 ### _Blackd_
 
 <!-- Changes to Blackd -->
+
+- Preserve CRLF line endings in `blackd-format --diff` output on Windows (#5814)
 
 ### Integrations
 
