@@ -13,10 +13,15 @@
 
 <!-- Changes that affect Black's stable style -->
 
+- Skip Jupyter notebooks whose `kernelspec` declares a non-Python language when the
+  optional `language_info` metadata is missing (#5832)
+
 ### Preview style
 
 <!-- Changes that affect Black's preview style -->
 
+- Keep hugging parentheses around a collection argument consistently when the collection
+  contains a magic trailing comma (#5837)
 - Don't wrap long dictionary values in parentheses if it introduces another level of
   splitting (#5817)
 
@@ -26,6 +31,8 @@
 
 - Remove preview features from the `--enable-unstable-feature` help text and JSON
   schema, while still silently allowing them as no-ops on the CLI (#5818)
+- Fix `--force-exclude` not excluding a directory passed explicitly on the command line
+  when the pattern matches only the directory, like `^/generated/$` (#5833)
 
 ### Packaging
 
