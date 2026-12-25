@@ -52,6 +52,8 @@
   followed by a trailer, when a comment makes the first line too long (#5939)
 - Fix an unstable formatting error when splitting a raw string argument in a long call
   when using the unstable `string_processing` feature (#5922)
+- Fix crash and extra spaces inside f-strings in a `case` guard, such as
+  `case x if f"{x + 1}" in y:` (#5956)
 
 ### Configuration
 
@@ -71,6 +73,8 @@
 - Fall back to `~/.config/black` when `XDG_CONFIG_HOME` is set to an empty string
   (#5903)
 - Honor `--skip-source-first-line` when formatting a string with `--code` (#5914)
+- Fix `--skip-source-first-line` making Jupyter notebooks fail to parse, by ignoring the
+  option for notebooks (#5954)
 - Show an error that names the file instead of crashing when a `.gitignore` is not UTF-8
   (#5929)
 - Read `pyproject.toml` on each `parse_pyproject_toml` call, so that a long-running
@@ -86,6 +90,8 @@
 
 - Fix parsing of unpacking on the right-hand side of an augmented assignment, such as
   `x += *a, b` (#5844)
+- Fix parsing of `match` and `case` lines that use another soft keyword as a name after
+  a colon, such as `match (a, {"kind": type(a)}):` (#5957)
 
 ### Performance
 
@@ -136,6 +142,8 @@
   such as `3.6.invalid` (#5851)
 - Reject Jupyter notebooks in `blackd-format`, which rewrote them as Python and left
   invalid JSON (#5934)
+- Report an invalid `blackd-format --url` value, such as a malformed IPv6 literal, as an
+  error instead of crashing with a traceback (#5949)
 
 ### Integrations
 
